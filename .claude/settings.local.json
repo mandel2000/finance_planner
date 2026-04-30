@@ -16,7 +16,10 @@
       "Bash(grep -n '\"\\\\|`\\\\|'\"'\" /Users/manueldelgadosanchez/datos/workspace/finance_planner/app/budget/page.tsx)",
       "Bash(grep -n '\"\\\\|`\\\\|'\"'\" /Users/manueldelgadosanchez/datos/workspace/finance_planner/app/goals/page.tsx)",
       "Bash(grep -n '\"\\\\|`\\\\|'\"'\" /Users/manueldelgadosanchez/datos/workspace/finance_planner/app/subscriptions/page.tsx)",
-      "Bash(grep -n '\"\\\\|`\\\\|'\"'\" /Users/manueldelgadosanchez/datos/workspace/finance_planner/app/reports/page.tsx)"
+      "Bash(grep -n '\"\\\\|`\\\\|'\"'\" /Users/manueldelgadosanchez/datos/workspace/finance_planner/app/reports/page.tsx)",
+      "Bash(git rm *)",
+      "Bash(curl -s http://localhost:3000/es)",
+      "Bash(curl -s http://localhost:3000/en)"
     ]
   }
 }

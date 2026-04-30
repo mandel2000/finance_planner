@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ type BudgetCardProps = {
 };
 
 export function BudgetCard({ id, category, budgeted, spent, onDelete, onUpdate }: BudgetCardProps) {
+  const t = useTranslations("budget");
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState(String(budgeted));
   const pct = budgeted > 0 ? Math.min((spent / budgeted) * 100, 100) : 0;
@@ -57,7 +59,7 @@ export function BudgetCard({ id, category, budgeted, spent, onDelete, onUpdate }
           </div>
         ) : (
           <div className="flex justify-between text-sm">
-            <span className="text-muted-foreground">{formatCurrency(spent)} spent</span>
+            <span className="text-muted-foreground">{formatCurrency(spent)} {t("spent")}</span>
             <span className="font-medium">{formatCurrency(budgeted)}</span>
           </div>
         )}
@@ -66,7 +68,7 @@ export function BudgetCard({ id, category, budgeted, spent, onDelete, onUpdate }
           className={cn("h-2", over ? "[&>div]:bg-red-500" : pct > 80 ? "[&>div]:bg-yellow-500" : "[&>div]:bg-green-500")}
         />
         <p className={cn("text-xs", over ? "text-red-500" : "text-muted-foreground")}>
-          {over ? `${formatCurrency(spent - budgeted)} over budget` : `${formatCurrency(budgeted - spent)} remaining`}
+          {over ? `${formatCurrency(spent - budgeted)} ${t("overBudget")}` : `${formatCurrency(budgeted - spent)} ${t("remaining")}`}
         </p>
       </CardContent>
     </Card>

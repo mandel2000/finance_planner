@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations, useLocale } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,10 @@ type GoalCardProps = {
 };
 
 export function GoalCard({ name, targetAmount, currentAmount, deadline, description, onDelete, onContribute }: GoalCardProps) {
+  const t = useTranslations("goals");
+  const tc = useTranslations("common");
+  const locale = useLocale();
+
   const [open, setOpen] = useState(false);
   const [contribution, setContribution] = useState("");
   const pct = Math.min((currentAmount / targetAmount) * 100, 100);
@@ -42,6 +47,8 @@ export function GoalCard({ name, targetAmount, currentAmount, deadline, descript
     }
   }
 
+  const localeStr = locale === "es" ? "es-ES" : "en-US";
+
   return (
     <Card>
       <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
@@ -50,7 +57,7 @@ export function GoalCard({ name, targetAmount, currentAmount, deadline, descript
           {description && <p className="text-xs text-muted-foreground mt-0.5">{description}</p>}
         </div>
         <div className="flex items-center gap-1">
-          {done && <Badge className="text-xs bg-green-600">Done!</Badge>}
+          {done && <Badge className="text-xs bg-green-600">{t("done")}</Badge>}
           <Button size="icon" variant="ghost" className="h-7 w-7" onClick={onDelete}>
             <Trash2 className="h-3 w-3 text-destructive" />
           </Button>
@@ -64,20 +71,20 @@ export function GoalCard({ name, targetAmount, currentAmount, deadline, descript
         <Progress value={pct} className="h-2" />
         <div className="flex items-center justify-between">
           <p className="text-xs text-muted-foreground">
-            {pct.toFixed(0)}% · {deadline ? `Due ${formatDate(deadline)}` : "No deadline"}
+            {pct.toFixed(0)}% · {deadline ? `Due ${formatDate(deadline, localeStr)}` : t("noDeadline")}
           </p>
           {!done && (
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger render={<Button size="sm" variant="outline" className="h-7 text-xs" />}>
-                <Plus className="h-3 w-3 mr-1" /> Contribute
+                <Plus className="h-3 w-3 mr-1" /> {t("contribute")}
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
-                  <DialogTitle>Contribute to {name}</DialogTitle>
+                  <DialogTitle>{t("contributeToName", { name })}</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
-                    <label className="text-sm font-medium">Amount (€)</label>
+                    <label className="text-sm font-medium">{tc("amountEur")}</label>
                     <Input
                       type="number"
                       step="0.01"
@@ -87,8 +94,8 @@ export function GoalCard({ name, targetAmount, currentAmount, deadline, descript
                     />
                   </div>
                   <div className="flex justify-end gap-2">
-                    <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-                    <Button onClick={handleContribute}>Add</Button>
+                    <Button variant="outline" onClick={() => setOpen(false)}>{tc("cancel")}</Button>
+                    <Button onClick={handleContribute}>{tc("add")}</Button>
                   </div>
                 </div>
               </DialogContent>
