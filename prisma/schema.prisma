@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Transaction {
+  id             String   @id @default(cuid())
+  date           DateTime
+  amount         Float
+  type           String
+  category       String
+  description    String?
+  subscriptionId String?
+  createdAt      DateTime @default(now())
+}
+
+model Budget {
+  id       String @id @default(cuid())
+  category String
+  amount   Float
+  month    Int
+  year     Int
+
+  @@unique([category, month, year])
+}
+
+model Goal {
+  id            String    @id @default(cuid())
+  name          String
+  targetAmount  Float
+  currentAmount Float     @default(0)
+  deadline      DateTime?
+  description   String?
+  createdAt     DateTime  @default(now())
+}
+
+model Subscription {
+  id          String   @id @default(cuid())
+  name        String
+  amount      Float
+  frequency   String
+  nextDueDate DateTime
+  category    String
+  active      Boolean  @default(true)
+}

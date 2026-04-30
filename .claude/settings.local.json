@@ -1,7 +1,16 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npx create-next-app@latest finance_planner --typescript --tailwind --app --no-src-dir --import-alias \"@/*\" --no-eslint)"
+      "Bash(npx create-next-app@latest finance_planner --typescript --tailwind --app --no-src-dir --import-alias \"@/*\" --no-eslint)",
+      "Bash(npx *)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(curl -s http://localhost:3000/api/transactions)",
+      "Bash(curl -sv http://localhost:3000/api/transactions)",
+      "Bash(kill 60748)",
+      "Bash(curl -s http://localhost:3000/api/goals)",
+      "Bash(curl -s http://localhost:3000/api/subscriptions)",
+      "Bash(python3 *)"
     ]
   }
 }
