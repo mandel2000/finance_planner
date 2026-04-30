@@ -1,6 +1,8 @@
 import { setRequestLocale } from "next-intl/server";
 import { BudgetPageClient } from "./BudgetPageClient";
 
+export const dynamic = "force-dynamic";
+
 export default async function BudgetPage({
   params,
 }: {

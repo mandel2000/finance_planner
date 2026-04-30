@@ -19,7 +19,10 @@
       "Bash(grep -n '\"\\\\|`\\\\|'\"'\" /Users/manueldelgadosanchez/datos/workspace/finance_planner/app/reports/page.tsx)",
       "Bash(git rm *)",
       "Bash(curl -s http://localhost:3000/es)",
-      "Bash(curl -s http://localhost:3000/en)"
+      "Bash(curl -s http://localhost:3000/en)",
+      "Bash(curl -s \"http://localhost:3000/en\")",
+      "mcp__plugin_claude-mem_mcp-search__search",
+      "Bash(pkill -f \"npm run dev\")"
     ]
   }
 }

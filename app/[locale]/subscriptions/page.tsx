@@ -1,6 +1,8 @@
 import { setRequestLocale } from "next-intl/server";
 import { SubscriptionsPageClient } from "./SubscriptionsPageClient";
 
+export const dynamic = "force-dynamic";
+
 export default async function SubscriptionsPage({
   params,
 }: {

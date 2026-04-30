@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { formatCurrency } from "@/lib/utils";
 
@@ -8,7 +9,9 @@ const COLORS = ["#6366f1","#8b5cf6","#ec4899","#f43f5e","#f97316","#eab308","#22
 type Props = { data: { category: string; total: number }[] };
 
 export function SpendingPie({ data }: Props) {
-  if (!data.length) return <div className="flex items-center justify-center h-64 text-muted-foreground text-sm">No expense data</div>;
+  const t = useTranslations("charts");
+
+  if (!data.length) return <div className="flex items-center justify-center h-64 text-muted-foreground text-sm">{t("noExpenseData")}</div>;
 
   return (
     <ResponsiveContainer width="100%" height={280}>

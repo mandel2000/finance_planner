@@ -2,6 +2,8 @@ import { setRequestLocale } from "next-intl/server";
 import { getTranslations } from "next-intl/server";
 import { TransactionList } from "@/components/transactions/TransactionList";
 
+export const dynamic = "force-dynamic";
+
 export default async function TransactionsPage({
   params,
 }: {

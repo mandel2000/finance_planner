@@ -1,6 +1,8 @@
 import { setRequestLocale } from "next-intl/server";
 import { ReportsPageClient } from "./ReportsPageClient";
 
+export const dynamic = "force-dynamic";
+
 export default async function ReportsPage({
   params,
 }: {

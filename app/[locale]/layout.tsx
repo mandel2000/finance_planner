@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "../globals.css";
 import { Sidebar } from "@/components/layout/Sidebar";
-import { ThemeProvider } from "@/lib/theme-provider";
-import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
+import { Providers } from "./Providers";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 
@@ -39,12 +38,10 @@ export default async function RootLayout({
   return (
     <html lang={locale} className={`${geist.variable} h-full`}>
       <body className="h-full flex antialiased bg-background text-foreground">
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          <ThemeProvider>
-            <Sidebar />
-            <main className="flex-1 overflow-auto">{children}</main>
-          </ThemeProvider>
-        </NextIntlClientProvider>
+        <Providers locale={locale} messages={messages}>
+          <Sidebar />
+          <main className="flex-1 overflow-auto">{children}</main>
+        </Providers>
       </body>
     </html>
   );
