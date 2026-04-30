@@ -10,7 +10,13 @@
       "Bash(kill 60748)",
       "Bash(curl -s http://localhost:3000/api/goals)",
       "Bash(curl -s http://localhost:3000/api/subscriptions)",
-      "Bash(python3 *)"
+      "Bash(python3 *)",
+      "Bash(git commit *)",
+      "Bash(grep -n '\"\\\\|`\\\\|'\"'\" /Users/manueldelgadosanchez/datos/workspace/finance_planner/app/page.tsx)",
+      "Bash(grep -n '\"\\\\|`\\\\|'\"'\" /Users/manueldelgadosanchez/datos/workspace/finance_planner/app/budget/page.tsx)",
+      "Bash(grep -n '\"\\\\|`\\\\|'\"'\" /Users/manueldelgadosanchez/datos/workspace/finance_planner/app/goals/page.tsx)",
+      "Bash(grep -n '\"\\\\|`\\\\|'\"'\" /Users/manueldelgadosanchez/datos/workspace/finance_planner/app/subscriptions/page.tsx)",
+      "Bash(grep -n '\"\\\\|`\\\\|'\"'\" /Users/manueldelgadosanchez/datos/workspace/finance_planner/app/reports/page.tsx)"
     ]
   }
 }

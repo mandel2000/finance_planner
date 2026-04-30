@@ -11,6 +11,7 @@ import {
   BarChart3,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "./ThemeToggle";
 
 const nav = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -47,6 +48,9 @@ export function Sidebar() {
           </Link>
         ))}
       </nav>
+      <div className="p-3 border-t border-border flex items-center justify-center">
+        <ThemeToggle />
+      </div>
     </aside>
   );
 }
