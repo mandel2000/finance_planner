@@ -118,7 +118,8 @@
     "income": "ingresos",
     "expenses": "gastos",
     "budgeted": "presupuestado",
-    "spent": "gastado"
+    "spent": "gastado",
+    "noData": "Sin datos"
   },
   "charts": {
     "noExpenseData": "Sin datos de gastos",

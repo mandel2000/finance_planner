@@ -27,16 +27,20 @@ export function DashboardClient() {
   const year = now.getFullYear();
 
   const load = useCallback(async () => {
-    const [tRes, bRes, gRes, sRes] = await Promise.all([
-      fetch("/api/transactions"),
-      fetch(`/api/budgets?month=${month}&year=${year}`),
-      fetch("/api/goals"),
-      fetch("/api/subscriptions"),
-    ]);
-    setTransactions(await tRes.json());
-    setBudgets(await bRes.json());
-    setGoals(await gRes.json());
-    setSubscriptions(await sRes.json());
+    try {
+      const [tRes, bRes, gRes, sRes] = await Promise.all([
+        fetch("/api/transactions"),
+        fetch(`/api/budgets?month=${month}&year=${year}`),
+        fetch("/api/goals"),
+        fetch("/api/subscriptions"),
+      ]);
+      if (tRes.ok) setTransactions(await tRes.json());
+      if (bRes.ok) setBudgets(await bRes.json());
+      if (gRes.ok) setGoals(await gRes.json());
+      if (sRes.ok) setSubscriptions(await sRes.json());
+    } catch (err) {
+      console.error('Failed to load dashboard data:', err);
+    }
   }, [month, year]);
 
   useEffect(() => { load(); }, [load]);
