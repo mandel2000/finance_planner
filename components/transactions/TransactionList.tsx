@@ -14,8 +14,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { formatCurrency, formatDate } from "@/lib/utils";
-import { Trash2 } from "lucide-react";
+import { Trash2, Edit2 } from "lucide-react";
 import { TransactionForm } from "./TransactionForm";
 
 type Transaction = {
@@ -25,6 +26,8 @@ type Transaction = {
   type: string;
   category: string;
   description: string | null;
+  merchant?: string | null;
+  accountId?: string | null;
 };
 
 export function TransactionList() {
@@ -35,6 +38,7 @@ export function TransactionList() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [typeFilter, setTypeFilter] = useState("all");
   const [search, setSearch] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
 
   const localeStr = locale === "es" ? "es-ES" : "en-US";
 
@@ -57,32 +61,35 @@ export function TransactionList() {
     !search || tx.description?.toLowerCase().includes(search.toLowerCase()) || tx.category.toLowerCase().includes(search.toLowerCase())
   );
 
-  return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <Input
-            placeholder={t("search")}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-48"
-          />
-          <Select value={typeFilter} onValueChange={(v) => v && setTypeFilter(v)}>
-            <SelectTrigger className="w-32"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">{t("all")}</SelectItem>
-              <SelectItem value="income">{t("income")}</SelectItem>
-              <SelectItem value="expense">{t("expense")}</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-        <TransactionForm onSuccess={load} />
-      </div>
+  const editingTransaction = editingId ? transactions.find((t) => t.id === editingId) : null;
 
-      {filtered.length === 0 ? (
-        <div className="text-center py-12 text-muted-foreground">{t("noTransactionsFound")}</div>
-      ) : (
-        <Table>
+  return (
+    <>
+      <div className="space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <Input
+              placeholder={t("search")}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-48"
+            />
+            <Select value={typeFilter} onValueChange={(v) => v && setTypeFilter(v)}>
+              <SelectTrigger className="w-32"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">{t("all")}</SelectItem>
+                <SelectItem value="income">{t("income")}</SelectItem>
+                <SelectItem value="expense">{t("expense")}</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <TransactionForm onSuccess={load} />
+        </div>
+
+        {filtered.length === 0 ? (
+          <div className="text-center py-12 text-muted-foreground">{t("noTransactionsFound")}</div>
+        ) : (
+          <Table>
           <TableHeader>
             <TableRow>
               <TableHead>{tc("date")}</TableHead>
@@ -107,7 +114,10 @@ export function TransactionList() {
                 <TableCell className={`text-right font-medium ${tx.type === "income" ? "text-green-600" : "text-red-500"}`}>
                   {tx.type === "income" ? "+" : "-"}{formatCurrency(tx.amount)}
                 </TableCell>
-                <TableCell>
+                <TableCell className="flex items-center gap-1">
+                  <Button size="icon" variant="ghost" onClick={() => setEditingId(tx.id)}>
+                    <Edit2 className="h-3.5 w-3.5 text-muted-foreground" />
+                  </Button>
                   <Button size="icon" variant="ghost" onClick={() => del(tx.id)}>
                     <Trash2 className="h-3.5 w-3.5 text-muted-foreground" />
                   </Button>
@@ -116,7 +126,20 @@ export function TransactionList() {
             ))}
           </TableBody>
         </Table>
-      )}
-    </div>
+        )}
+      </div>
+
+      {/* Edit Dialog */}
+      <Dialog open={!!editingId} onOpenChange={(open) => !open && setEditingId(null)}>
+        <DialogContent className="sm:max-w-[450px]">
+          <DialogHeader>
+            <DialogTitle>Edit Transaction</DialogTitle>
+          </DialogHeader>
+          {editingTransaction && (
+            <TransactionForm transaction={editingTransaction} onSuccess={() => { load(); setEditingId(null); }} />
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
