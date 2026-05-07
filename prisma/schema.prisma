@@ -8,6 +8,19 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model Account {
+  id               String        @id @default(cuid())
+  name             String
+  type             String
+  currency         String        @default("EUR")
+  initialBalance   Float         @default(0)
+  currentBalance   Float         @default(0)
+  includeInNetWorth Boolean       @default(true)
+  includeInBudget  Boolean       @default(true)
+  transactions     Transaction[]
+  createdAt        DateTime      @default(now())
+}
+
 model Transaction {
   id             String   @id @default(cuid())
   date           DateTime
@@ -15,16 +28,23 @@ model Transaction {
   type           String
   category       String
   description    String?
+  merchant       String?
+  tags           String?
+  accountId      String?
+  account        Account? @relation(fields: [accountId], references: [id])
   subscriptionId String?
+  isRecurring    Boolean  @default(false)
   createdAt      DateTime @default(now())
 }
 
 model Budget {
-  id       String @id @default(cuid())
-  category String
-  amount   Float
-  month    Int
-  year     Int
+  id                    String @id @default(cuid())
+  category              String
+  amount                Float
+  month                 Int
+  year                  Int
+  alertThresholdPercent Float  @default(80)
+  currency              String @default("EUR")
 
   @@unique([category, month, year])
 }
@@ -47,4 +67,12 @@ model Subscription {
   nextDueDate DateTime
   category    String
   active      Boolean  @default(true)
+}
+
+model UserSettings {
+  id             String @id @default(cuid())
+  baseCurrency   String @default("EUR")
+  locale         String @default("es")
+  firstDayOfWeek Int    @default(1)
+  theme          String @default("system")
 }

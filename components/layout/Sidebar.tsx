@@ -10,6 +10,8 @@ import {
   Target,
   RefreshCw,
   BarChart3,
+  Wallet,
+  Settings,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggleBoundary } from "./ThemeToggleBoundary";
@@ -23,10 +25,12 @@ export function Sidebar() {
   const navItems = [
     { href: "/", label: t("dashboard"), icon: LayoutDashboard },
     { href: "/transactions", label: t("transactions"), icon: ArrowLeftRight },
+    { href: "/accounts", label: "Accounts", icon: Wallet },
     { href: "/budget", label: t("budget"), icon: PiggyBank },
     { href: "/goals", label: t("goals"), icon: Target },
     { href: "/subscriptions", label: t("subscriptions"), icon: RefreshCw },
     { href: "/reports", label: t("reports"), icon: BarChart3 },
+    { href: "/settings", label: "Settings", icon: Settings },
   ];
 
   function switchLocale(newLocale: string) {

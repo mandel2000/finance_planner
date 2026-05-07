@@ -13,6 +13,7 @@ type Budget = { category: string; amount: number };
 
 export function ReportsPageClient() {
   const t = useTranslations("reports");
+  const tBudget = useTranslations("budget");
   const locale = useLocale();
 
   const now = new Date();
@@ -21,13 +22,10 @@ export function ReportsPageClient() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [budgets, setBudgets] = useState<Budget[]>([]);
 
-  const months = Array.from({ length: 12 }, (_, i) => {
-    const tBudget = useTranslations("budget");
-    return {
-      value: i + 1,
-      label: tBudget(`months.${i + 1 as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12}`),
-    };
-  });
+  const months = Array.from({ length: 12 }, (_, i) => ({
+    value: i + 1,
+    label: tBudget(`months.${i + 1 as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12}`),
+  }));
 
   const load = useCallback(async () => {
     const [tRes, bRes] = await Promise.all([
